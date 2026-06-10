@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🐄 Dairy Management System</h1>
+    <p>Manage farmers, milk collection, quality testing, products, sales and payments</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home', this)" class="active">Home</button>
+    <button onclick="showPage('farmer', this)">Farmer</button>
+    <button onclick="showPage('milk', this)">Milk Collection</button>
+    <button onclick="showPage('quality', this)">Quality Test</button>
+    <button onclick="showPage('product', this)">Product</button>
+    <button onclick="showPage('sales', this)">Sales</button>
+    <button onclick="showPage('payment', this)">Payment</button>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+        <div class="card-wrap">
+            <h2>Dashboard Overview</h2>
+            <div class="home-grid">
+                <div class="stat-card"><h3>Farmers</h3><p>—</p></div>
+                <div class="stat-card"><h3>Collections</h3><p>—</p></div>
+                <div class="stat-card"><h3>Tests Passed</h3><p>—</p></div>
+                <div class="stat-card"><h3>Products</h3><p>—</p></div>
+                <div class="stat-card"><h3>Sales Today</h3><p>—</p></div>
+                <div class="stat-card"><h3>Payments</h3><p>—</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FARMER -->
+    <div id="farmer" class="page">
+        <div class="card-wrap">
+            <h2>Farmer Registration</h2>
+            <form onsubmit="return false;">
+                <div class="row">
+                    <div class="field"><label>Farmer ID</label><input type="number" placeholder="e.g. 1001"></div>
+                    <div class="field"><label>Full Name</label><input type="text" placeholder="Enter name"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+                    <div class="field"><label>Phone</label><input type="text" placeholder="Phone number"></div>
+                </div>
+                <div class="field"><label>Street</label><input type="text" placeholder="Street address"></div>
+                <div class="row">
+                    <div class="field"><label>City</label><input type="text" placeholder="City"></div>
+                    <div class="field"><label>State</label><input type="text" placeholder="State"></div>
+                    <div class="field"><label>Pincode</label><input type="text" placeholder="Pincode"></div>
+                </div>
+                <button type="submit">Add Farmer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MILK COLLECTION -->
+    <div id="milk" class="page">
+        <div class="card-wrap">
+            <h2>Milk Collection</h2>
+            <form onsubmit="return false;">
+                <div class="row">
+                    <div class="field"><label>Collection ID</label><input type="number" placeholder="e.g. 5001"></div>
+                    <div class="field"><label>Farmer ID</label><input type="number" placeholder="e.g. 1001"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>Milk Type</label>
+                        <select>
+                            <option>Cow Milk</option>
+                            <option>Buffalo Milk</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>Quantity (Litres)</label><input type="number" placeholder="e.g. 20"></div>
+                </div>
+                <div class="field"><label>Collection Date</label><input type="date"></div>
+                <button type="submit">Save Collection</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- QUALITY TEST -->
+    <div id="quality" class="page">
+        <div class="card-wrap">
+            <h2>Quality Test</h2>
+            <form onsubmit="return false;">
+                <div class="row">
+                    <div class="field"><label>Test ID</label><input type="number" placeholder="e.g. 2001"></div>
+                    <div class="field"><label>Collection ID</label><input type="number" placeholder="e.g. 5001"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>Test Date</label><input type="date"></div>
+                    <div class="field"><label>Result</label>
+                        <select>
+                            <option>Pass</option>
+                            <option>Fail</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field"><label>Remarks</label><input type="text" placeholder="Optional remarks"></div>
+                <button type="submit">Submit Test</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRODUCT -->
+    <div id="product" class="page">
+        <div class="card-wrap">
+            <h2>Product Management</h2>
+            <form onsubmit="return false;">
+                <div class="row">
+                    <div class="field"><label>Product ID</label><input type="number" placeholder="e.g. 3001"></div>
+                    <div class="field"><label>Product Type</label><input type="text" placeholder="e.g. Paneer, Ghee"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>Price (₹)</label><input type="number" placeholder="e.g. 250"></div>
+                    <div class="field"><label>Stock (Units)</label><input type="number" placeholder="e.g. 100"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>Manufacture Date</label><input type="date"></div>
+                    <div class="field"><label>Expiry Date</label><input type="date"></div>
+                </div>
+                <button type="submit">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SALES -->
+    <div id="sales" class="page">
+        <div class="card-wrap">
+            <h2>Sales</h2>
+            <form onsubmit="return false;">
+                <div class="row">
+                    <div class="field"><label>Sales ID</label><input type="number" placeholder="e.g. 4001"></div>
+                    <div class="field"><label>Product ID</label><input type="number" placeholder="e.g. 3001"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>Sale Date</label><input type="date"></div>
+                    <div class="field"><label>Quantity</label><input type="number" placeholder="Units sold"></div>
+                </div>
+                <div class="field"><label>Total Amount (₹)</label><input type="number" placeholder="e.g. 5000"></div>
+                <button type="submit">Record Sale</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div id="payment" class="page">
+        <div class="card-wrap">
+            <h2>Payment</h2>
+            <form onsubmit="return false;">
+                <div class="row">
+                    <div class="field"><label>Payment ID</label><input type="number" placeholder="e.g. 6001"></div>
+                    <div class="field"><label>Farmer ID</label><input type="number" placeholder="e.g. 1001"></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>Payment Date</label><input type="date"></div>
+                    <div class="field"><label>Amount (₹)</label><input type="number" placeholder="e.g. 3000"></div>
+                </div>
+                <div class="field"><label>Payment Mode</label>
+                    <select>
+                        <option>Cash</option>
+                        <option>UPI</option>
+                        <option>Bank Transfer</option>
+                    </select>
+                </div>
+                <button type="submit">Make Payment</button>
+            </form>
+        </div>
+    </div>
+
+</main>
+
+<script>
+function showPage(pageId, btn) {
+    document.querySelectorAll('.page').forEach(function(p) {
+        p.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('nav button').forEach(function(b) {
+        b.classList.remove('active');
+    });
+    btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url("https://i.pinimg.com/736x/f8/71/74/f87174e1f45857f9b404e183a894fbc6.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* dark overlay over the whole page */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.50);
+    z-index: 0;
+}
+
+/* all content sits above the overlay */
+header, nav, main {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px 20px 28px;
+}
+
+header h1 {
+    color: #fff;
+    font-size: 32px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+header p {
+    color: #c8e6c9;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.35);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav button {
+    padding: 8px 18px;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: transparent;
+    color: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #2e8b57;
+    border-color: #2e8b57;
+}
+
+/* MAIN CONTENT AREA */
+main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px 60px;
+}
+
+/* PAGES */
+.page { display: none; width: 100%; max-width: 560px; }
+.page.active { display: block; }
+
+/* CARD WRAPPER — glassmorphism-lite */
+.card-wrap {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 14px;
+    padding: 32px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+h2 {
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 22px;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* HOME DASHBOARD */
+.home-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.stat-card {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    flex: 1 1 140px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 11px;
+    color: #a5d6a7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.stat-card p {
+    font-size: 26px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* FORM FIELDS */
+.field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    color: #c8e6c9;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    font-size: 14px;
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+}
+
+.field input::placeholder { color: rgba(255,255,255,0.45); }
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: #66bb6a;
+    background: rgba(255,255,255,0.18);
+}
+
+.field select option { background: #1b5e20; color: #fff; }
+
+.row { display: flex; gap: 12px; }
+.row .field { flex: 1; }
+
+button[type="submit"] {
+    width: 100%;
+    background: #2e8b57;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+}
+
+button[type="submit"]:hover { background: #1b5e20; }
